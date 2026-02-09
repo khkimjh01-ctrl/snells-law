@@ -1,0 +1,155 @@
+.control-panel {
+  background: #f8f9fa;
+  border-radius: 15px;
+  padding: 25px;
+  height: fit-content;
+  position: sticky;
+  top: 20px;
+}
+
+.control-section {
+  margin-bottom: 30px;
+}
+
+.control-section:last-child {
+  margin-bottom: 0;
+}
+
+.control-section h2 {
+  font-size: 1.3em;
+  margin-bottom: 15px;
+  color: #333;
+  border-bottom: 2px solid #667eea;
+  padding-bottom: 8px;
+}
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #555;
+  font-size: 0.95em;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 1em;
+  transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.input-group .unit {
+  display: inline-block;
+  margin-left: 8px;
+  color: #666;
+  font-size: 0.9em;
+}
+
+.result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: white;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.result-label {
+  font-weight: 600;
+  color: #555;
+}
+
+.result-value {
+  font-weight: 700;
+  color: #667eea;
+  font-size: 1.1em;
+}
+
+.result-value .warning {
+  color: #e74c3c;
+  font-weight: 600;
+}
+
+.result-item.critical-angle-highlight {
+  background: linear-gradient(135deg, #fff5f5 0%, #ffe5e5 100%);
+  border: 2px solid #e74c3c;
+  margin-bottom: 12px;
+}
+
+.result-item.critical-angle-highlight .result-label {
+  color: #c0392b;
+  font-weight: 700;
+}
+
+.result-value.critical-value {
+  color: #e74c3c;
+  font-size: 1.3em;
+}
+
+.formula-box {
+  margin-top: 20px;
+  padding: 15px;
+  background: white;
+  border-radius: 8px;
+  border-left: 4px solid #667eea;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.formula-title {
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #333;
+  font-size: 0.9em;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.formula {
+  font-family: 'Courier New', monospace;
+  font-size: 1em;
+  color: #555;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.formula:last-child {
+  margin-bottom: 0;
+}
+
+.info-box {
+  margin-top: 20px;
+  padding: 15px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.info-box p {
+  margin-bottom: 10px;
+  color: #555;
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+
+.info-box p:last-child {
+  margin-bottom: 0;
+}
+
+.info-box .warning-text {
+  color: #e74c3c;
+  font-weight: 600;
+}
+
