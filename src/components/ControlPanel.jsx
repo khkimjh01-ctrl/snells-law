@@ -5,8 +5,12 @@ function ControlPanel({
   n1,
   n2,
   criticalAngle,
+  incidentAngle,
+  refractedAngle,
+  isTotalReflection,
   onN1Change,
   onN2Change,
+  onIncidentAngleChange,
 }) {
   return (
     <div className="control-panel">
@@ -41,6 +45,35 @@ function ControlPanel({
             value={n2}
             onChange={(e) => onN2Change(parseFloat(e.target.value) || 1.0)}
           />
+        </div>
+      </div>
+
+      <div className="control-section angle-calc-section">
+        <h2>입사각 → 굴절각</h2>
+        <div className="input-group">
+          <label htmlFor="incident-angle">입사각 (θ₁)</label>
+          <input
+            id="incident-angle"
+            type="number"
+            min="0"
+            max="90"
+            step="0.5"
+            value={incidentAngle}
+            onChange={(e) => onIncidentAngleChange(parseFloat(e.target.value) ?? 0)}
+          />
+          <span className="unit">도</span>
+        </div>
+        <div className="result-item refracted-result">
+          <span className="result-label">굴절각 (θ₂):</span>
+          <span className="result-value">
+            {isTotalReflection ? (
+              <span className="warning">전반사 발생</span>
+            ) : refractedAngle != null ? (
+              `${refractedAngle.toFixed(2)}°`
+            ) : (
+              '-'
+            )}
+          </span>
         </div>
       </div>
 

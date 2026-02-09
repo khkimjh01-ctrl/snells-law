@@ -23,6 +23,18 @@
   padding-bottom: 8px;
 }
 
+.control-section.angle-calc-section {
+  background: linear-gradient(135deg, #e8f4fd 0%, #e3f2fd 100%);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #90caf9;
+}
+
+.control-section.angle-calc-section .refracted-result {
+  margin-top: 12px;
+  font-size: 1.05em;
+}
+
 .input-group {
   margin-bottom: 20px;
 }

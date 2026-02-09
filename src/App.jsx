@@ -6,6 +6,7 @@ import './App.css'
 function App() {
   const [n1, setN1] = useState(1.0) // 첫 번째 매질의 굴절률
   const [n2, setN2] = useState(1.5) // 두 번째 매질의 굴절률
+  const [incidentAngle, setIncidentAngle] = useState(30) // 입사각 (도)
 
   // 전반사각 계산
   const criticalAngle = useMemo(() => {
@@ -43,6 +44,20 @@ function App() {
     return data
   }, [n1, n2, criticalAngle])
 
+  // 입력된 입사각에 대한 굴절각 계산
+  const { refractedAngle, isTotalReflection } = useMemo(() => {
+    const angleRad = (incidentAngle * Math.PI) / 180
+    const sinRefracted = (n1 / n2) * Math.sin(angleRad)
+    if (Math.abs(sinRefracted) > 1) {
+      return { refractedAngle: null, isTotalReflection: true }
+    }
+    const refractedAngleRad = Math.asin(sinRefracted)
+    return {
+      refractedAngle: (refractedAngleRad * 180) / Math.PI,
+      isTotalReflection: false,
+    }
+  }, [n1, n2, incidentAngle])
+
   return (
     <div className="app">
       <header className="app-header">
@@ -55,8 +70,12 @@ function App() {
           n1={n1}
           n2={n2}
           criticalAngle={criticalAngle}
+          incidentAngle={incidentAngle}
+          refractedAngle={refractedAngle}
+          isTotalReflection={isTotalReflection}
           onN1Change={setN1}
           onN2Change={setN2}
+          onIncidentAngleChange={setIncidentAngle}
         />
         
         <SnellsLawCanvas
